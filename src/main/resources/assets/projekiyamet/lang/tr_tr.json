@@ -1,0 +1,13 @@
+{
+  "itemGroup.projekiyamet": "Proje Kıyamet",
+  "item.projekiyamet.basic_cross": "Basit Haç",
+  "item.projekiyamet.holy_cross": "Kutsal Haç",
+  "item.projekiyamet.prison_cross": "Hapis Haçı",
+  "item.projekiyamet.silver_sword": "Gümüş Kılıç",
+  "item.projekiyamet.serum": "Serum",
+  "item.projekiyamet.purification_water": "Arınma Suyu",
+  "item.projekiyamet.lab_journal": "Laboratuvar Günlüğü",
+  "item.projekiyamet.lower_demon_spawn_egg": "Alt Şeytan Yumurtası",
+  "entity.projekiyamet.lower_demon": "Alt Şeytan",
+  "effect.projekiyamet.demon_mark": "Şeytan İşareti"
+}
