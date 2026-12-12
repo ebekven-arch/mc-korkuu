@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "pattern": ["I", "Q", "S"],
+  "key": { "I": { "item": "minecraft:iron_ingot" }, "Q": { "item": "minecraft:quartz" }, "S": { "item": "minecraft:stick" } },
+  "result": { "item": "projekiyamet:silver_sword" } }

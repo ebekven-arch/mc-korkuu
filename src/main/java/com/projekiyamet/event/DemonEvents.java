@@ -1,6 +1,6 @@
 package com.projekiyamet.event;
 
-import com.projekiyamet.entity.LowerDemonEntity;
+import com.projekiyamet.entity.AbstractDemonEntity;
 import com.projekiyamet.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -18,10 +19,12 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-/** Gün sistemi: geceleri, gün ilerledikçe daha çok ve daha güçlü şeytan + jumpscare olayları. */
+/** Gün sistemi: geceleri, gün ilerledikçe daha çok, daha güçlü ve daha çeşitli şeytan + jumpscare. */
 public class DemonEvents {
 
-    private static final long FIRST_DEMON_DAY = 2L; // 3. günün gecesinden itibaren
+    private static final long FIRST_DEMON_DAY = 2L;   // 3. günün gecesinden itibaren
+    private static final long MIDDLE_DEMON_DAY = 8L;  // 9. günden itibaren orta şeytanlar
+    private static final long STRONG_DEMON_DAY = 14L; // 15. günden itibaren daha sık
 
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -40,15 +43,28 @@ public class DemonEvents {
 
         int maxNear = (int) Math.min(2 + day / 3, 12);
         AABB box = player.getBoundingBox().inflate(48.0D);
-        int existing = level.getEntitiesOfClass(LowerDemonEntity.class, box).size();
+        int existing = level.getEntitiesOfClass(AbstractDemonEntity.class, box).size();
         double chance = Math.min(0.35D + day * 0.02D, 0.9D);
         if (existing < maxNear && r.nextDouble() < chance) {
             trySpawnAround(level, player, day);
         }
 
-        if (r.nextFloat() < 0.04F) {
+        float scareChance = (float) Math.min(0.04D + day * 0.002D, 0.12D);
+        if (r.nextFloat() < scareChance) {
             jumpscare(level, player, day);
         }
+    }
+
+    private EntityType<? extends AbstractDemonEntity> pickType(long day, RandomSource r) {
+        if (day >= MIDDLE_DEMON_DAY) {
+            boolean strong = day >= STRONG_DEMON_DAY;
+            float pFlame = strong ? 0.28F : 0.12F;
+            float pShadow = strong ? 0.30F : 0.22F;
+            float roll = r.nextFloat();
+            if (roll < pFlame) return ModEntities.FLAME_DEMON.get();
+            if (roll < pFlame + pShadow) return ModEntities.SHADOW_DEMON.get();
+        }
+        return ModEntities.LOWER_DEMON.get();
     }
 
     private void trySpawnAround(ServerLevel level, ServerPlayer player, long day) {
@@ -67,7 +83,8 @@ public class DemonEvents {
     }
 
     private boolean spawnDemon(ServerLevel level, double x, double y, double z, long day) {
-        LowerDemonEntity demon = ModEntities.LOWER_DEMON.get().create(level);
+        EntityType<? extends AbstractDemonEntity> type = pickType(day, level.random);
+        AbstractDemonEntity demon = type.create(level);
         if (demon == null) return false;
         demon.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
         if (!level.noCollision(demon)) return false;

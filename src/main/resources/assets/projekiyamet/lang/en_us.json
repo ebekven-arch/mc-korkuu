@@ -4,10 +4,18 @@
   "item.projekiyamet.holy_cross": "Holy Cross",
   "item.projekiyamet.prison_cross": "Prison Cross",
   "item.projekiyamet.silver_sword": "Silver Sword",
+  "item.projekiyamet.demon_sword": "Demon Sword",
   "item.projekiyamet.serum": "Serum",
   "item.projekiyamet.purification_water": "Purification Water",
+  "item.projekiyamet.demon_essence": "Demon Essence",
+  "item.projekiyamet.contract_scroll": "Contract Scroll",
   "item.projekiyamet.lab_journal": "Lab Journal",
   "item.projekiyamet.lower_demon_spawn_egg": "Lower Demon Spawn Egg",
+  "item.projekiyamet.flame_demon_spawn_egg": "Flame Demon Spawn Egg",
+  "item.projekiyamet.shadow_demon_spawn_egg": "Shadow Demon Spawn Egg",
+  "block.projekiyamet.seal_altar": "Seal Altar",
   "entity.projekiyamet.lower_demon": "Lower Demon",
+  "entity.projekiyamet.flame_demon": "Flame Demon",
+  "entity.projekiyamet.shadow_demon": "Shadow Demon",
   "effect.projekiyamet.demon_mark": "Demon Mark"
 }

@@ -4,10 +4,18 @@
   "item.projekiyamet.holy_cross": "Kutsal Haç",
   "item.projekiyamet.prison_cross": "Hapis Haçı",
   "item.projekiyamet.silver_sword": "Gümüş Kılıç",
+  "item.projekiyamet.demon_sword": "Şeytan Kılıcı",
   "item.projekiyamet.serum": "Serum",
   "item.projekiyamet.purification_water": "Arınma Suyu",
+  "item.projekiyamet.demon_essence": "Şeytan Özü",
+  "item.projekiyamet.contract_scroll": "Sözleşme Parşömeni",
   "item.projekiyamet.lab_journal": "Laboratuvar Günlüğü",
   "item.projekiyamet.lower_demon_spawn_egg": "Alt Şeytan Yumurtası",
+  "item.projekiyamet.flame_demon_spawn_egg": "Ateş Şeytanı Yumurtası",
+  "item.projekiyamet.shadow_demon_spawn_egg": "Gölge Şeytanı Yumurtası",
+  "block.projekiyamet.seal_altar": "Mühür Sunağı",
   "entity.projekiyamet.lower_demon": "Alt Şeytan",
+  "entity.projekiyamet.flame_demon": "Ateş Şeytanı",
+  "entity.projekiyamet.shadow_demon": "Gölge Şeytanı",
   "effect.projekiyamet.demon_mark": "Şeytan İşareti"
 }

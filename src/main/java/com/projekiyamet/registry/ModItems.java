@@ -1,13 +1,16 @@
 package com.projekiyamet.registry;
 
 import com.projekiyamet.ProjeKiyamet;
+import com.projekiyamet.item.ContractScrollItem;
 import com.projekiyamet.item.CrossItem;
+import com.projekiyamet.item.DemonSwordItem;
 import com.projekiyamet.item.LabJournalItem;
 import com.projekiyamet.item.PurificationWaterItem;
 import com.projekiyamet.item.SilverSwordItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
@@ -29,6 +32,8 @@ public class ModItems {
     // --- Silahlar ---
     public static final RegistryObject<Item> SILVER_SWORD = ITEMS.register("silver_sword",
             () -> new SilverSwordItem(ModTiers.SILVER, 3, -2.4F, new Item.Properties()));
+    public static final RegistryObject<Item> DEMON_SWORD = ITEMS.register("demon_sword",
+            () -> new DemonSwordItem(ModTiers.DEMONIC, 3, -2.2F, new Item.Properties()));
 
     // --- Şifa ---
     public static final RegistryObject<Item> SERUM = ITEMS.register("serum",
@@ -40,11 +45,25 @@ public class ModItems {
     public static final RegistryObject<Item> PURIFICATION_WATER = ITEMS.register("purification_water",
             () -> new PurificationWaterItem(new Item.Properties().stacksTo(4)));
 
+    // --- Şeytan eşyaları ---
+    public static final RegistryObject<Item> DEMON_ESSENCE = ITEMS.register("demon_essence",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CONTRACT_SCROLL = ITEMS.register("contract_scroll",
+            () -> new ContractScrollItem(new Item.Properties().stacksTo(8)));
+
     // --- Hikaye ---
     public static final RegistryObject<Item> LAB_JOURNAL = ITEMS.register("lab_journal",
             () -> new LabJournalItem(new Item.Properties().stacksTo(1)));
 
-    // --- Spawn yumurtası ---
+    // --- Blok eşyaları ---
+    public static final RegistryObject<Item> SEAL_ALTAR = ITEMS.register("seal_altar",
+            () -> new BlockItem(ModBlocks.SEAL_ALTAR.get(), new Item.Properties()));
+
+    // --- Spawn yumurtaları ---
     public static final RegistryObject<Item> LOWER_DEMON_SPAWN_EGG = ITEMS.register("lower_demon_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.LOWER_DEMON, 0x4A0000, 0xFF2200, new Item.Properties()));
+    public static final RegistryObject<Item> FLAME_DEMON_SPAWN_EGG = ITEMS.register("flame_demon_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.FLAME_DEMON, 0x8A2A00, 0xFFAA00, new Item.Properties()));
+    public static final RegistryObject<Item> SHADOW_DEMON_SPAWN_EGG = ITEMS.register("shadow_demon_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.SHADOW_DEMON, 0x0A0A14, 0x9040E0, new Item.Properties()));
 }
