@@ -2,22 +2,25 @@ package com.projekiyamet.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.projekiyamet.ProjeKiyamet;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelLayers;
+import com.projekiyamet.client.model.DemonModel;
+import com.projekiyamet.client.model.ModModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 
-/** Tüm şeytanlar için ortak çizici: zombi modeli + kendi dokusu + ölçek. */
-public class DemonRenderer<T extends Mob> extends HumanoidMobRenderer<T, HumanoidModel<T>> {
+/** Tüm şeytanlar için ortak çizici: özgün model + doku + parlayan gözler + ölçek. */
+public class DemonRenderer<T extends Mob> extends MobRenderer<T, DemonModel<T>> {
     private final ResourceLocation texture;
     private final float modelScale;
 
-    public DemonRenderer(EntityRendererProvider.Context ctx, String name, float modelScale) {
-        super(ctx, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE)), 0.5F * modelScale);
-        this.texture = new ResourceLocation(ProjeKiyamet.MODID, "textures/entity/" + name + ".png");
+    public DemonRenderer(EntityRendererProvider.Context ctx, String id, float modelScale,
+                         boolean quadruped, float shadowRadius) {
+        super(ctx, new DemonModel<>(ctx.bakeLayer(ModModelLayers.of(id)), quadruped), shadowRadius);
+        this.texture = new ResourceLocation(ProjeKiyamet.MODID, "textures/entity/" + id + ".png");
         this.modelScale = modelScale;
+        this.addLayer(new DemonEyesLayer<>(this,
+                new ResourceLocation(ProjeKiyamet.MODID, "textures/entity/" + id + "_eyes.png")));
     }
 
     @Override

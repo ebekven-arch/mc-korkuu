@@ -1,10 +1,10 @@
 package com.projekiyamet.entity;
 
+import com.projekiyamet.item.AntiMagicSwordItem;
 import com.projekiyamet.registry.ModEffects;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,12 +19,93 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Tüm şeytanların ortak davranışı: oyuncuyu kovalar, vurunca işaret bırakabilir. */
+/** Tüm şeytanların ortak davranışı: kovalar, işaret bırakır ve MANA taşır. */
 public abstract class AbstractDemonEntity extends Monster implements IDemon {
+
+    private int mana = 50;
+    private int maxMana = 50;
+    private int manaRegenDelay = 0;
 
     protected AbstractDemonEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
     }
+
+    // ------------------------------------------------------------- MANA
+
+    /** Taban mana + gün başına %5 artış (60. güne kadar). */
+    protected void initMana(int base, long day) {
+        double mult = 1.0D + Math.min(day, 60L) * 0.05D;
+        this.maxMana = (int) Math.round(base * mult);
+        this.mana = this.maxMana;
+    }
+
+    public int getMana() {
+        return this.mana;
+    }
+
+    public int getMaxMana() {
+        return this.maxMana;
+    }
+
+    /** Yetenek için mana harcar. Yetmiyorsa false döner. */
+    public boolean spendMana(int cost) {
+        if (this.mana >= cost) {
+            this.mana -= cost;
+            this.manaRegenDelay = 40;
+            return true;
+        }
+        return false;
+    }
+
+    /** Dışarıdan (anti-büyü silahlar) mana çeker. Mana biterse şeytan sersemler. */
+    public void drainMana(int amount) {
+        boolean hadMana = this.mana > 0;
+        this.mana = Math.max(0, this.mana - amount);
+        this.manaRegenDelay = 200;
+        if (hadMana && this.mana == 0) {
+            onManaDepleted();
+        }
+    }
+
+    protected void onManaDepleted() {
+        this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
+        this.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
+    }
+
+    public String getManaTierName() {
+        if (this.maxMana < 80) return "Düşük";
+        if (this.maxMana < 160) return "Orta";
+        if (this.maxMana < 300) return "Yüksek";
+        return "Çok Yüksek";
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (this.manaRegenDelay > 0) {
+            this.manaRegenDelay--;
+        } else if (this.mana < this.maxMana && this.tickCount % 20 == 0) {
+            this.mana = Math.min(this.maxMana, this.mana + Math.max(1, this.maxMana / 50));
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("DemonMana", this.mana);
+        tag.putInt("DemonMaxMana", this.maxMana);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("DemonMaxMana")) {
+            this.maxMana = tag.getInt("DemonMaxMana");
+            this.mana = Math.min(tag.getInt("DemonMana"), this.maxMana);
+        }
+    }
+
+    // ------------------------------------------------------------- DAVRANIŞ
 
     @Override
     protected void registerGoals() {
@@ -37,39 +118,31 @@ public abstract class AbstractDemonEntity extends Monster implements IDemon {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
-    /** Vurduğu hedefe Şeytan İşareti bırakma şansı. */
     protected float markChance() {
         return 0.25F;
     }
 
-    /** Alt sınıflar vuruş sonrası ekstra etki ekleyebilir. */
     protected void onHitTarget(LivingEntity target) {
+    }
+
+    /** Elinde Anti-Büyü Kılıcı tutan hedef şeytan büyülerinden korunur. */
+    protected boolean isAntiMagicProtected(LivingEntity target) {
+        return target.getMainHandItem().getItem() instanceof AntiMagicSwordItem;
     }
 
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) {
-            if (this.random.nextFloat() < markChance()) {
-                living.addEffect(new MobEffectInstance(ModEffects.DEMON_MARK.get(), 20 * 120));
+            if (isAntiMagicProtected(living)) {
+                this.drainMana(10);
+            } else {
+                if (this.random.nextFloat() < markChance()) {
+                    living.addEffect(new MobEffectInstance(ModEffects.DEMON_MARK.get(), 20 * 120));
+                }
+                onHitTarget(living);
             }
-            onHitTarget(living);
         }
         return hit;
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return SoundEvents.ZOMBIE_VILLAGER_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ZOMBIE_VILLAGER_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.ZOMBIE_VILLAGER_DEATH;
     }
 }

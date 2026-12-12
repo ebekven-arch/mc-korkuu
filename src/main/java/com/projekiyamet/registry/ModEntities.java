@@ -3,6 +3,7 @@ package com.projekiyamet.registry;
 import com.projekiyamet.ProjeKiyamet;
 import com.projekiyamet.entity.FlameDemonEntity;
 import com.projekiyamet.entity.LowerDemonEntity;
+import com.projekiyamet.entity.LowerVariant;
 import com.projekiyamet.entity.ShadowDemonEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -11,21 +12,31 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ProjeKiyamet.MODID);
 
-    public static final RegistryObject<EntityType<LowerDemonEntity>> LOWER_DEMON =
-            ENTITIES.register("lower_demon", () ->
-                    EntityType.Builder.of(LowerDemonEntity::new, MobCategory.MONSTER)
-                            .sized(0.6F, 1.95F)
+    /** 6 alt şeytan türü */
+    public static final Map<LowerVariant, RegistryObject<EntityType<LowerDemonEntity>>> LOWER =
+            new EnumMap<>(LowerVariant.class);
+
+    static {
+        for (LowerVariant v : LowerVariant.values()) {
+            LOWER.put(v, ENTITIES.register(v.id, () ->
+                    EntityType.Builder.<LowerDemonEntity>of((t, l) -> new LowerDemonEntity(t, l, v), MobCategory.MONSTER)
+                            .sized(v.width, v.height)
                             .clientTrackingRange(8)
-                            .build(new ResourceLocation(ProjeKiyamet.MODID, "lower_demon").toString()));
+                            .build(new ResourceLocation(ProjeKiyamet.MODID, v.id).toString())));
+        }
+    }
 
     public static final RegistryObject<EntityType<FlameDemonEntity>> FLAME_DEMON =
             ENTITIES.register("flame_demon", () ->
                     EntityType.Builder.of(FlameDemonEntity::new, MobCategory.MONSTER)
-                            .sized(0.75F, 2.4F)
+                            .sized(0.9F, 2.3F)
                             .fireImmune()
                             .clientTrackingRange(8)
                             .build(new ResourceLocation(ProjeKiyamet.MODID, "flame_demon").toString()));
@@ -33,7 +44,7 @@ public class ModEntities {
     public static final RegistryObject<EntityType<ShadowDemonEntity>> SHADOW_DEMON =
             ENTITIES.register("shadow_demon", () ->
                     EntityType.Builder.of(ShadowDemonEntity::new, MobCategory.MONSTER)
-                            .sized(0.6F, 1.95F)
+                            .sized(0.7F, 2.1F)
                             .clientTrackingRange(8)
                             .build(new ResourceLocation(ProjeKiyamet.MODID, "shadow_demon").toString()));
 }

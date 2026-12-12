@@ -3,6 +3,7 @@ package com.projekiyamet.event;
 import com.projekiyamet.ProjeKiyamet;
 import com.projekiyamet.entity.FlameDemonEntity;
 import com.projekiyamet.entity.LowerDemonEntity;
+import com.projekiyamet.entity.LowerVariant;
 import com.projekiyamet.entity.ShadowDemonEntity;
 import com.projekiyamet.registry.ModEntities;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -13,7 +14,9 @@ import net.minecraftforge.fml.common.Mod;
 public class CommonModEvents {
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.LOWER_DEMON.get(), LowerDemonEntity.createAttributes().build());
+        for (LowerVariant v : LowerVariant.values()) {
+            event.put(ModEntities.LOWER.get(v).get(), LowerDemonEntity.createAttributes(v).build());
+        }
         event.put(ModEntities.FLAME_DEMON.get(), FlameDemonEntity.createAttributes().build());
         event.put(ModEntities.SHADOW_DEMON.get(), ShadowDemonEntity.createAttributes().build());
     }

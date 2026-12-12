@@ -1,8 +1,11 @@
 package com.projekiyamet.registry;
 
 import com.projekiyamet.ProjeKiyamet;
+import com.projekiyamet.entity.LowerVariant;
+import com.projekiyamet.item.AntiMagicSwordItem;
 import com.projekiyamet.item.ContractScrollItem;
 import com.projekiyamet.item.CrossItem;
+import com.projekiyamet.item.DemonDestroyerItem;
 import com.projekiyamet.item.DemonSwordItem;
 import com.projekiyamet.item.LabJournalItem;
 import com.projekiyamet.item.PurificationWaterItem;
@@ -35,6 +38,11 @@ public class ModItems {
     public static final RegistryObject<Item> DEMON_SWORD = ITEMS.register("demon_sword",
             () -> new DemonSwordItem(ModTiers.DEMONIC, 3, -2.2F, new Item.Properties()));
 
+    public static final RegistryObject<Item> ANTI_MAGIC_SWORD = ITEMS.register("anti_magic_sword",
+            () -> new AntiMagicSwordItem(ModTiers.ANTI_MAGIC, 4, -2.6F, new Item.Properties()));
+    public static final RegistryObject<Item> DEMON_DESTROYER = ITEMS.register("demon_destroyer",
+            () -> new DemonDestroyerItem(ModTiers.DESTROYER, 6, -3.0F, new Item.Properties()));
+
     // --- Şifa ---
     public static final RegistryObject<Item> SERUM = ITEMS.register("serum",
             () -> new Item(new Item.Properties().stacksTo(8).food(new FoodProperties.Builder()
@@ -60,8 +68,13 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.SEAL_ALTAR.get(), new Item.Properties()));
 
     // --- Spawn yumurtaları ---
-    public static final RegistryObject<Item> LOWER_DEMON_SPAWN_EGG = ITEMS.register("lower_demon_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntities.LOWER_DEMON, 0x4A0000, 0xFF2200, new Item.Properties()));
+    static {
+        for (LowerVariant v : LowerVariant.values()) {
+            ITEMS.register(v.id + "_spawn_egg", () ->
+                    new ForgeSpawnEggItem(ModEntities.LOWER.get(v), v.eggBase, v.eggSpot, new Item.Properties()));
+        }
+    }
+
     public static final RegistryObject<Item> FLAME_DEMON_SPAWN_EGG = ITEMS.register("flame_demon_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.FLAME_DEMON, 0x8A2A00, 0xFFAA00, new Item.Properties()));
     public static final RegistryObject<Item> SHADOW_DEMON_SPAWN_EGG = ITEMS.register("shadow_demon_spawn_egg",

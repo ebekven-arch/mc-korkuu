@@ -21,6 +21,7 @@ public class ShadowDemonEntity extends AbstractDemonEntity {
     public ShadowDemonEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 20;
+        initMana(220, 0);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -37,6 +38,7 @@ public class ShadowDemonEntity extends AbstractDemonEntity {
         double d = Math.min(day, 60L);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(36.0D + d * 0.9D);
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D + d * 0.12D);
+        initMana(220, day);
         this.setHealth(this.getMaxHealth());
     }
 
@@ -47,7 +49,7 @@ public class ShadowDemonEntity extends AbstractDemonEntity {
             this.teleportCooldown--;
         }
         LivingEntity target = this.getTarget();
-        if (target != null && this.teleportCooldown <= 0 && this.distanceToSqr(target) > 36.0D) {
+        if (target != null && this.teleportCooldown <= 0 && this.distanceToSqr(target) > 36.0D && this.spendMana(30)) {
             this.teleportCooldown = 100 + this.random.nextInt(80);
             Vec3 back = target.getLookAngle().multiply(1.0D, 0.0D, 1.0D).normalize().scale(-2.5D);
             if (this.randomTeleport(target.getX() + back.x, target.getY(), target.getZ() + back.z, true)) {

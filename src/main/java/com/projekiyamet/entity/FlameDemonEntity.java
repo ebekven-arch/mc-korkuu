@@ -17,6 +17,7 @@ public class FlameDemonEntity extends AbstractDemonEntity {
     public FlameDemonEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 20;
+        initMana(200, 0);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -33,6 +34,7 @@ public class FlameDemonEntity extends AbstractDemonEntity {
         double d = Math.min(day, 60L);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40.0D + d * 1.2D);
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6.0D + d * 0.15D);
+        initMana(200, day);
         this.setHealth(this.getMaxHealth());
     }
 
@@ -47,7 +49,9 @@ public class FlameDemonEntity extends AbstractDemonEntity {
 
     @Override
     protected void onHitTarget(LivingEntity target) {
-        target.setSecondsOnFire(5);
+        if (this.spendMana(10)) {
+            target.setSecondsOnFire(5);
+        }
     }
 
     @Override

@@ -36,12 +36,14 @@ public class SealAltarBlock extends Block {
                 player.displayClientMessage(
                         Component.literal("Mühür Sunağı: içinde şeytan olan bir Hapis Haçı gerekiyor."), true);
             } else {
-                String id = stack.getTag().getString("Imprisoned");
+                int storedMana = stack.getTag().contains(CrossItem.IMPRISONED_MANA)
+                        ? stack.getTag().getInt(CrossItem.IMPRISONED_MANA) : 40;
                 stack.getTag().remove("Imprisoned");
+                stack.getTag().remove(CrossItem.IMPRISONED_MANA);
                 if (stack.getTag().isEmpty()) {
                     stack.setTag(null);
                 }
-                int amount = id.endsWith("lower_demon") ? 1 : 3;
+                int amount = Math.max(1, Math.min(8, storedMana / 60));
                 Block.popResource(level, pos.above(), new ItemStack(ModItems.DEMON_ESSENCE.get(), amount));
                 sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,
                         pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 40, 0.3D, 0.5D, 0.3D, 0.05D);

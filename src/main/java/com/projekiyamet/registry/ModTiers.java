@@ -21,4 +21,22 @@ public class ModTiers {
         @Override public int getEnchantmentValue() { return 20; }
         @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
     };
+
+    public static final Tier ANTI_MAGIC = new Tier() {
+        @Override public int getUses() { return 1600; }
+        @Override public float getSpeed() { return 9.0F; }
+        @Override public float getAttackDamageBonus() { return 3.0F; }
+        @Override public int getLevel() { return 4; }
+        @Override public int getEnchantmentValue() { return 14; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
+    };
+
+    public static final Tier DESTROYER = new Tier() {
+        @Override public int getUses() { return 2000; }
+        @Override public float getSpeed() { return 8.0F; }
+        @Override public float getAttackDamageBonus() { return 4.0F; }
+        @Override public int getLevel() { return 4; }
+        @Override public int getEnchantmentValue() { return 10; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
+    };
 }

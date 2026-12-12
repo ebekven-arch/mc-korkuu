@@ -1,6 +1,7 @@
 package com.projekiyamet.event;
 
 import com.projekiyamet.entity.AbstractDemonEntity;
+import com.projekiyamet.entity.LowerVariant;
 import com.projekiyamet.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Gün sistemi: geceleri, gün ilerledikçe daha çok, daha güçlü ve daha çeşitli şeytan + jumpscare. */
 public class DemonEvents {
@@ -64,7 +68,12 @@ public class DemonEvents {
             if (roll < pFlame) return ModEntities.FLAME_DEMON.get();
             if (roll < pFlame + pShadow) return ModEntities.SHADOW_DEMON.get();
         }
-        return ModEntities.LOWER_DEMON.get();
+        List<LowerVariant> pool = new ArrayList<>();
+        for (LowerVariant v : LowerVariant.values()) {
+            if (day >= v.minDay) pool.add(v);
+        }
+        LowerVariant pick = pool.get(r.nextInt(pool.size()));
+        return ModEntities.LOWER.get(pick).get();
     }
 
     private void trySpawnAround(ServerLevel level, ServerPlayer player, long day) {
