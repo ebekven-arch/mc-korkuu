@@ -29,5 +29,10 @@
   "entity.projekiyamet.wretch_demon": "Wretch Demon",
   "entity.projekiyamet.flame_demon": "Flame Demon",
   "entity.projekiyamet.shadow_demon": "Shadow Demon",
-  "effect.projekiyamet.demon_mark": "Demon Mark"
+  "effect.projekiyamet.demon_mark": "Demon Mark",
+  "item.projekiyamet.katana": "Katana",
+  "item.projekiyamet.executioner_demon_spawn_egg": "Executioner Spawn Egg",
+  "item.projekiyamet.watcher_demon_spawn_egg": "Watcher Spawn Egg",
+  "entity.projekiyamet.executioner_demon": "Executioner",
+  "entity.projekiyamet.watcher_demon": "Watcher"
 }

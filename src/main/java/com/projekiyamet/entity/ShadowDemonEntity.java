@@ -1,5 +1,7 @@
 package com.projekiyamet.entity;
 
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -56,6 +58,11 @@ public class ShadowDemonEntity extends AbstractDemonEntity {
                 this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 0.5F);
             }
         }
+    }
+
+    @Override
+    protected ParticleOptions ambientParticle() {
+        return ParticleTypes.SQUID_INK;
     }
 
     @Override

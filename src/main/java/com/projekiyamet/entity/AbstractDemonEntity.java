@@ -2,7 +2,10 @@ package com.projekiyamet.entity;
 
 import com.projekiyamet.item.AntiMagicSwordItem;
 import com.projekiyamet.registry.ModEffects;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -18,6 +21,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 /** Tüm şeytanların ortak davranışı: kovalar, işaret bırakır ve MANA taşır. */
 public abstract class AbstractDemonEntity extends Monster implements IDemon {
@@ -102,6 +106,32 @@ public abstract class AbstractDemonEntity extends Monster implements IDemon {
         if (tag.contains("DemonMaxMana")) {
             this.maxMana = tag.getInt("DemonMaxMana");
             this.mana = Math.min(tag.getInt("DemonMana"), this.maxMana);
+        }
+    }
+
+    // ------------------------------------------------------------- KORKU
+
+    /** Etrafında yükselen duman/ruh parçacıkları. */
+    protected ParticleOptions ambientParticle() {
+        return ParticleTypes.LARGE_SMOKE;
+    }
+
+    @Override
+    public void aiStep() {
+        if (this.level().isClientSide && this.random.nextInt(8) == 0) {
+            this.level().addParticle(ambientParticle(),
+                    this.getRandomX(0.6D), this.getRandomY(), this.getRandomZ(0.6D), 0.0D, 0.01D, 0.0D);
+        }
+        super.aiStep();
+    }
+
+    /** Oyuncuyu ilk fark ettiğinde kükrer. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        boolean spotted = this.getTarget() == null && target != null;
+        super.setTarget(target);
+        if (spotted && !this.level().isClientSide) {
+            this.playSound(SoundEvents.WARDEN_ANGRY, 1.2F, 0.7F + this.random.nextFloat() * 0.2F);
         }
     }
 

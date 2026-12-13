@@ -37,6 +37,7 @@ public class DemonEvents {
 
         ServerLevel level = player.serverLevel();
         if (level.dimension() != Level.OVERWORLD) return;
+        if (player.tickCount % 24 == 0) heartbeat(level, player);
         if (player.tickCount % 200 != 0) return; // yaklaşık 10 saniyede bir
         if (level.isDay()) return;
 
@@ -62,11 +63,19 @@ public class DemonEvents {
     private EntityType<? extends AbstractDemonEntity> pickType(long day, RandomSource r) {
         if (day >= MIDDLE_DEMON_DAY) {
             boolean strong = day >= STRONG_DEMON_DAY;
-            float pFlame = strong ? 0.28F : 0.12F;
-            float pShadow = strong ? 0.30F : 0.22F;
             float roll = r.nextFloat();
-            if (roll < pFlame) return ModEntities.FLAME_DEMON.get();
-            if (roll < pFlame + pShadow) return ModEntities.SHADOW_DEMON.get();
+            float acc = strong ? 0.18F : 0.10F;
+            if (roll < acc) return ModEntities.FLAME_DEMON.get();
+            acc += strong ? 0.18F : 0.14F;
+            if (roll < acc) return ModEntities.SHADOW_DEMON.get();
+            if (day >= 11) {
+                acc += strong ? 0.12F : 0.06F;
+                if (roll < acc) return ModEntities.EXECUTIONER_DEMON.get();
+            }
+            if (day >= 13) {
+                acc += 0.08F;
+                if (roll < acc) return ModEntities.WATCHER_DEMON.get();
+            }
         }
         List<LowerVariant> pool = new ArrayList<>();
         for (LowerVariant v : LowerVariant.values()) {
@@ -74,6 +83,30 @@ public class DemonEvents {
         }
         LowerVariant pick = pool.get(r.nextInt(pool.size()));
         return ModEntities.LOWER.get(pick).get();
+    }
+
+    /** Seni hedef alan bir şeytan yakındaysa kalp atışı duyarsın; yaklaştıkça hızlanır. */
+    private void heartbeat(ServerLevel level, ServerPlayer player) {
+        AbstractDemonEntity nearest = null;
+        double best = 24.0D * 24.0D;
+        for (AbstractDemonEntity d : level.getEntitiesOfClass(AbstractDemonEntity.class,
+                player.getBoundingBox().inflate(24.0D))) {
+            if (d.getTarget() == player) {
+                double dist = d.distanceToSqr(player);
+                if (dist < best) {
+                    best = dist;
+                    nearest = d;
+                }
+            }
+        }
+        if (nearest != null) {
+            level.playSound(null, player.blockPosition(), SoundEvents.WARDEN_HEARTBEAT,
+                    SoundSource.HOSTILE, 1.0F, best < 100.0D ? 1.3F : 1.0F);
+            if (best < 64.0D && level.random.nextInt(6) == 0) {
+                level.playSound(null, player.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSEST,
+                        SoundSource.HOSTILE, 1.2F, 0.8F);
+            }
+        }
     }
 
     private void trySpawnAround(ServerLevel level, ServerPlayer player, long day) {

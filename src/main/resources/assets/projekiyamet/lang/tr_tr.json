@@ -29,5 +29,10 @@
   "entity.projekiyamet.wretch_demon": "Kambur Şeytan",
   "entity.projekiyamet.flame_demon": "Ateş Şeytanı",
   "entity.projekiyamet.shadow_demon": "Gölge Şeytanı",
-  "effect.projekiyamet.demon_mark": "Şeytan İşareti"
+  "effect.projekiyamet.demon_mark": "Şeytan İşareti",
+  "item.projekiyamet.katana": "Katana",
+  "item.projekiyamet.executioner_demon_spawn_egg": "Cellat Yumurtası",
+  "item.projekiyamet.watcher_demon_spawn_egg": "Gözlemci Yumurtası",
+  "entity.projekiyamet.executioner_demon": "Cellat",
+  "entity.projekiyamet.watcher_demon": "Gözlemci"
 }

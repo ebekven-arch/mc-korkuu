@@ -7,7 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 public class ModModelLayers {
     public static final String[] IDS = {
             "imp_demon", "glutton_demon", "lanky_demon", "brute_demon",
-            "crawler_demon", "wretch_demon", "flame_demon", "shadow_demon"
+            "crawler_demon", "wretch_demon", "flame_demon", "shadow_demon",
+            "executioner_demon", "watcher_demon"
     };
 
     public static ModelLayerLocation of(String id) {

@@ -7,6 +7,7 @@ import com.projekiyamet.item.ContractScrollItem;
 import com.projekiyamet.item.CrossItem;
 import com.projekiyamet.item.DemonDestroyerItem;
 import com.projekiyamet.item.DemonSwordItem;
+import com.projekiyamet.item.KatanaItem;
 import com.projekiyamet.item.LabJournalItem;
 import com.projekiyamet.item.PurificationWaterItem;
 import com.projekiyamet.item.SilverSwordItem;
@@ -42,6 +43,9 @@ public class ModItems {
             () -> new AntiMagicSwordItem(ModTiers.ANTI_MAGIC, 4, -2.6F, new Item.Properties()));
     public static final RegistryObject<Item> DEMON_DESTROYER = ITEMS.register("demon_destroyer",
             () -> new DemonDestroyerItem(ModTiers.DESTROYER, 6, -3.0F, new Item.Properties()));
+
+    public static final RegistryObject<Item> KATANA = ITEMS.register("katana",
+            () -> new KatanaItem(ModTiers.KATANA, 3, -1.6F, new Item.Properties()));
 
     // --- Şifa ---
     public static final RegistryObject<Item> SERUM = ITEMS.register("serum",
@@ -79,4 +83,9 @@ public class ModItems {
             () -> new ForgeSpawnEggItem(ModEntities.FLAME_DEMON, 0x8A2A00, 0xFFAA00, new Item.Properties()));
     public static final RegistryObject<Item> SHADOW_DEMON_SPAWN_EGG = ITEMS.register("shadow_demon_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.SHADOW_DEMON, 0x0A0A14, 0x9040E0, new Item.Properties()));
+
+    public static final RegistryObject<Item> EXECUTIONER_DEMON_SPAWN_EGG = ITEMS.register("executioner_demon_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.EXECUTIONER_DEMON, 0x78604F, 0xFF321E, new Item.Properties()));
+    public static final RegistryObject<Item> WATCHER_DEMON_SPAWN_EGG = ITEMS.register("watcher_demon_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.WATCHER_DEMON, 0xCDCDD4, 0xFF1919, new Item.Properties()));
 }

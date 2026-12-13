@@ -39,4 +39,13 @@ public class ModTiers {
         @Override public int getEnchantmentValue() { return 10; }
         @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
     };
+
+    public static final Tier KATANA = new Tier() {
+        @Override public int getUses() { return 900; }
+        @Override public float getSpeed() { return 8.0F; }
+        @Override public float getAttackDamageBonus() { return 2.5F; }
+        @Override public int getLevel() { return 3; }
+        @Override public int getEnchantmentValue() { return 18; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
+    };
 }
