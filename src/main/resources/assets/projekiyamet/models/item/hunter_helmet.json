@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "projekiyamet:item/hunter_helmet"
+ }
+}
