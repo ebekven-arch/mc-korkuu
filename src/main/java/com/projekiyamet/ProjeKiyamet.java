@@ -4,6 +4,7 @@ import com.projekiyamet.event.DemonEvents;
 import com.projekiyamet.registry.ModBlocks;
 import com.projekiyamet.registry.ModEffects;
 import com.projekiyamet.registry.ModEntities;
+import com.projekiyamet.registry.ModFeatures;
 import com.projekiyamet.registry.ModItems;
 import com.projekiyamet.registry.ModTabs;
 import net.minecraftforge.common.MinecraftForge;
@@ -19,6 +20,7 @@ public class ProjeKiyamet {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEffects.EFFECTS.register(bus);
         ModBlocks.BLOCKS.register(bus);
+        ModFeatures.FEATURES.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);
         ModTabs.TABS.register(bus);

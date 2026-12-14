@@ -34,5 +34,15 @@
   "item.projekiyamet.executioner_demon_spawn_egg": "Executioner Spawn Egg",
   "item.projekiyamet.watcher_demon_spawn_egg": "Watcher Spawn Egg",
   "entity.projekiyamet.executioner_demon": "Executioner",
-  "entity.projekiyamet.watcher_demon": "Watcher"
+  "entity.projekiyamet.watcher_demon": "Watcher",
+  "item.projekiyamet.dweller_sword": "Dweller Sword",
+  "item.projekiyamet.mana_crystal": "Mana Crystal",
+  "item.projekiyamet.mana_lens": "Mana Lens",
+  "item.projekiyamet.hunter_helmet": "Hunter Helmet",
+  "item.projekiyamet.hunter_chestplate": "Hunter Chestplate",
+  "item.projekiyamet.hunter_leggings": "Hunter Leggings",
+  "item.projekiyamet.hunter_boots": "Hunter Boots",
+  "block.projekiyamet.ritual_stone": "Ritual Stone",
+  "block.projekiyamet.ritual_lantern": "Ritual Lantern",
+  "block.projekiyamet.mana_crystal_ore": "Mana Crystal Ore"
 }

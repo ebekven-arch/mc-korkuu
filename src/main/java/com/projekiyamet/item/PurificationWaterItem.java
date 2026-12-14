@@ -39,6 +39,7 @@ public class PurificationWaterItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide) {
             entity.removeEffect(ModEffects.DEMON_MARK.get());
+            entity.getPersistentData().putInt("pk_fear", 0);
             entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
         }
         if (entity instanceof Player player && !player.getAbilities().instabuild) {

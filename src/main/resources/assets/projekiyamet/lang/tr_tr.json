@@ -34,5 +34,15 @@
   "item.projekiyamet.executioner_demon_spawn_egg": "Cellat Yumurtası",
   "item.projekiyamet.watcher_demon_spawn_egg": "Gözlemci Yumurtası",
   "entity.projekiyamet.executioner_demon": "Cellat",
-  "entity.projekiyamet.watcher_demon": "Gözlemci"
+  "entity.projekiyamet.watcher_demon": "Gözlemci",
+  "item.projekiyamet.dweller_sword": "Barınak Kılıcı",
+  "item.projekiyamet.mana_crystal": "Mana Kristali",
+  "item.projekiyamet.mana_lens": "Mana Merceği",
+  "item.projekiyamet.hunter_helmet": "Avcı Miğferi",
+  "item.projekiyamet.hunter_chestplate": "Avcı Zırhı",
+  "item.projekiyamet.hunter_leggings": "Avcı Pantolonu",
+  "item.projekiyamet.hunter_boots": "Avcı Çizmeleri",
+  "block.projekiyamet.ritual_stone": "Ritüel Taşı",
+  "block.projekiyamet.ritual_lantern": "Ritüel Feneri",
+  "block.projekiyamet.mana_crystal_ore": "Mana Kristali Cevheri"
 }

@@ -1,20 +1,17 @@
 package com.projekiyamet.item;
 
 import com.projekiyamet.entity.IDemon;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/** Katana: çok hızlı, keskin. Şeytanlara ekstra kesik atar. */
-public class KatanaItem extends SwordItem {
+/** Katana: çok hızlı ve keskin. Yetenek: Iaido (ileri atılıp yoldaki herkesi keser). */
+public class KatanaItem extends SkillSwordItem {
 
     public KatanaItem(Tier tier, int damage, float speed, Properties props) {
         super(tier, damage, speed, props);
@@ -29,8 +26,19 @@ public class KatanaItem extends SwordItem {
         return super.hurtEnemy(stack, target, attacker);
     }
 
+    @Override protected int skillCooldown() { return 6 * 20; }
+    @Override protected String skillName() { return "Iaido"; }
+    @Override protected String skillDescription() { return "İleri atılır, yoldaki herkesi tek hamlede keser."; }
+
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Hızlı ve keskin.").withStyle(ChatFormatting.GRAY));
+    protected void activate(ServerLevel level, Player player, ItemStack stack) {
+        for (LivingEntity e : inFront(level, player, 6.0D, 1.0D)) {
+            e.invulnerableTime = 0;
+            e.hurt(level.damageSources().playerAttack(player), e instanceof IDemon ? 12.0F : 8.0F);
+            level.sendParticles(ParticleTypes.SWEEP_ATTACK, e.getX(), e.getY() + 1.0D, e.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        dash(player, 1.9D);
+        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5D, player.getZ(), 12, 0.3D, 0.3D, 0.3D, 0.05D);
+        level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.2F, 1.4F);
     }
 }

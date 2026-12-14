@@ -7,6 +7,8 @@ import com.projekiyamet.item.ContractScrollItem;
 import com.projekiyamet.item.CrossItem;
 import com.projekiyamet.item.DemonDestroyerItem;
 import com.projekiyamet.item.DemonSwordItem;
+import com.projekiyamet.item.DwellerSwordItem;
+import com.projekiyamet.item.ManaLensItem;
 import com.projekiyamet.item.KatanaItem;
 import com.projekiyamet.item.LabJournalItem;
 import com.projekiyamet.item.PurificationWaterItem;
@@ -14,6 +16,7 @@ import com.projekiyamet.item.SilverSwordItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -47,6 +50,25 @@ public class ModItems {
     public static final RegistryObject<Item> KATANA = ITEMS.register("katana",
             () -> new KatanaItem(ModTiers.KATANA, 3, -1.6F, new Item.Properties()));
 
+    public static final RegistryObject<Item> DWELLER_SWORD = ITEMS.register("dweller_sword",
+            () -> new DwellerSwordItem(ModTiers.DWELLER, 3, -2.2F, new Item.Properties()));
+
+    // --- Şeytan Avcısı Zırhı ---
+    public static final RegistryObject<Item> HUNTER_HELMET = ITEMS.register("hunter_helmet",
+            () -> new ArmorItem(ModArmorMaterials.HUNTER, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> HUNTER_CHESTPLATE = ITEMS.register("hunter_chestplate",
+            () -> new ArmorItem(ModArmorMaterials.HUNTER, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> HUNTER_LEGGINGS = ITEMS.register("hunter_leggings",
+            () -> new ArmorItem(ModArmorMaterials.HUNTER, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> HUNTER_BOOTS = ITEMS.register("hunter_boots",
+            () -> new ArmorItem(ModArmorMaterials.HUNTER, ArmorItem.Type.BOOTS, new Item.Properties()));
+
+    // --- Mana ---
+    public static final RegistryObject<Item> MANA_CRYSTAL = ITEMS.register("mana_crystal",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> MANA_LENS = ITEMS.register("mana_lens",
+            () -> new ManaLensItem(new Item.Properties().stacksTo(1).durability(200)));
+
     // --- Şifa ---
     public static final RegistryObject<Item> SERUM = ITEMS.register("serum",
             () -> new Item(new Item.Properties().stacksTo(8).food(new FoodProperties.Builder()
@@ -70,6 +92,13 @@ public class ModItems {
     // --- Blok eşyaları ---
     public static final RegistryObject<Item> SEAL_ALTAR = ITEMS.register("seal_altar",
             () -> new BlockItem(ModBlocks.SEAL_ALTAR.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> RITUAL_STONE = ITEMS.register("ritual_stone",
+            () -> new BlockItem(ModBlocks.RITUAL_STONE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> RITUAL_LANTERN = ITEMS.register("ritual_lantern",
+            () -> new BlockItem(ModBlocks.RITUAL_LANTERN.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MANA_CRYSTAL_ORE = ITEMS.register("mana_crystal_ore",
+            () -> new BlockItem(ModBlocks.MANA_CRYSTAL_ORE.get(), new Item.Properties()));
 
     // --- Spawn yumurtaları ---
     static {
