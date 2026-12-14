@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "pattern": [" O ", "OHO", " O "],
+  "key": { "O": { "item": "minecraft:obsidian" }, "H": { "item": "projekiyamet:holy_cross" } },
+  "result": { "item": "projekiyamet:prison_cross" } }

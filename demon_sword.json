@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shapeless",
+  "ingredients": [ { "item": "projekiyamet:silver_sword" }, { "item": "projekiyamet:demon_essence" }, { "item": "projekiyamet:demon_essence" }, { "item": "projekiyamet:demon_essence" } ],
+  "result": { "item": "projekiyamet:demon_sword" } }

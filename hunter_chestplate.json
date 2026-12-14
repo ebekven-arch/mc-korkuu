@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "C C",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "projekiyamet:mana_crystal"
+  }
+ },
+ "result": {
+  "item": "projekiyamet:hunter_chestplate"
+ }
+}

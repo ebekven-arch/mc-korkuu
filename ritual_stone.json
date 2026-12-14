@@ -1,7 +1,19 @@
 {
- "variants": {
-  "": {
-   "model": "projekiyamet:block/ritual_stone"
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "projekiyamet:ritual_stone"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ]
   }
- }
+ ]
 }

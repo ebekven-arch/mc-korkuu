@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": [" O ", "EOE", " S "], "key": {"O": {"item": "minecraft:obsidian"}, "E": {"item": "projekiyamet:demon_essence"}, "S": {"item": "minecraft:stick"}}, "result": {"item": "projekiyamet:anti_magic_sword"}}

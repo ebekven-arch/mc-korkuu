@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "projekiyamet:katana"
+  },
+  {
+   "item": "projekiyamet:demon_essence"
+  },
+  {
+   "item": "projekiyamet:demon_essence"
+  },
+  {
+   "item": "projekiyamet:demon_essence"
+  },
+  {
+   "item": "projekiyamet:mana_crystal"
+  },
+  {
+   "item": "projekiyamet:mana_crystal"
+  }
+ ],
+ "result": {
+  "item": "projekiyamet:dweller_sword"
+ }
+}

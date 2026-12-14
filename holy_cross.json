@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "pattern": [" G ", "GBG", " G "],
+  "key": { "G": { "item": "minecraft:gold_ingot" }, "B": { "item": "projekiyamet:basic_cross" } },
+  "result": { "item": "projekiyamet:holy_cross" } }
