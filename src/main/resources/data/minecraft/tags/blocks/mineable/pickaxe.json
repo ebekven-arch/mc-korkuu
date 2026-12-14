@@ -1,1 +1,9 @@
-{ "replace": false, "values": [ "projekiyamet:seal_altar" ] }
+{
+ "replace": false,
+ "values": [
+  "projekiyamet:seal_altar",
+  "projekiyamet:ritual_stone",
+  "projekiyamet:ritual_lantern",
+  "projekiyamet:mana_crystal_ore"
+ ]
+}

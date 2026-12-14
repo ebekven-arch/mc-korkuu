@@ -1,0 +1,66 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#minecraft:is_overworld",
+ "spawners": [
+  {
+   "type": "projekiyamet:imp_demon",
+   "weight": 9,
+   "minCount": 3,
+   "maxCount": 6
+  },
+  {
+   "type": "projekiyamet:wretch_demon",
+   "weight": 6,
+   "minCount": 1,
+   "maxCount": 2
+  },
+  {
+   "type": "projekiyamet:crawler_demon",
+   "weight": 6,
+   "minCount": 2,
+   "maxCount": 4
+  },
+  {
+   "type": "projekiyamet:lanky_demon",
+   "weight": 4,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:glutton_demon",
+   "weight": 3,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:brute_demon",
+   "weight": 2,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:flame_demon",
+   "weight": 2,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:shadow_demon",
+   "weight": 3,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:executioner_demon",
+   "weight": 1,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
+   "type": "projekiyamet:watcher_demon",
+   "weight": 1,
+   "minCount": 1,
+   "maxCount": 1
+  }
+ ]
+}
