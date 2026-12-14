@@ -1,3 +1,1 @@
-{ "type": "minecraft:crafting_shapeless",
-  "ingredients": [ { "item": "minecraft:glass_bottle" }, { "item": "minecraft:lapis_lazuli" }, { "item": "minecraft:gold_nugget" } ],
-  "result": { "item": "projekiyamet:purification_water" } }
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "projekiyamet:item/purification_water" } }

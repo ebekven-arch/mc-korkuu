@@ -1,19 +1,6 @@
 {
- "type": "minecraft:block",
- "pools": [
-  {
-   "rolls": 1,
-   "entries": [
-    {
-     "type": "minecraft:item",
-     "name": "projekiyamet:ritual_lantern"
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
-  }
- ]
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "projekiyamet:block/ritual_lantern"
+ }
 }

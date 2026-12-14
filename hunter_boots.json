@@ -1,18 +1,6 @@
 {
- "type": "minecraft:crafting_shaped",
- "pattern": [
-  "C C",
-  "I I"
- ],
- "key": {
-  "I": {
-   "item": "minecraft:iron_ingot"
-  },
-  "C": {
-   "item": "projekiyamet:mana_crystal"
-  }
- },
- "result": {
-  "item": "projekiyamet:hunter_boots"
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "projekiyamet:item/hunter_boots"
  }
 }
